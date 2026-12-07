@@ -1,0 +1,272 @@
+/* BIMP for GIMP 3. Colours from the original BIMP pages:
+   the 2012 blue panel, the bronze header of 2016 on, the azure and
+   light red chips. The frames are the BIMP window's own GTK frames. */
+
+:root {
+  --bronze: #5e5334;
+  --bronze-dark: #3f3822;
+  --blue: #276fa3;
+  --blue-light: #3f81b0;
+  --azure: #c1e1f8;
+  --lightred: #f8d6cb;
+  --gray: #c2c2c7;
+  --paper: #f3f2ee;
+  --ink: #2c2c2c;
+  --etch: #b9b8b0;
+  --select: #3584c9;
+  --slab: Rockwell, "Roboto Slab", "Noticia Text", "Zilla Slab", "DejaVu Serif", Georgia, serif;
+  --sans: Verdana, "DejaVu Sans", "Bitstream Vera Sans", Geneva, sans-serif;
+  --mono: "DejaVu Sans Mono", Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--gray); }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+  border-bottom: 2px dotted;
+}
+a:hover { color: var(--bronze); }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  background: #e6e4dc;
+  padding: 0 0.25em;
+}
+
+/* the old site's path line */
+.path {
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  color: #f8f8fa;
+  background: #8f8f97;
+  padding: 0.4rem 1rem;
+}
+.path a { color: #fff; border: 0; }
+.path a:hover { text-decoration: underline; }
+
+/* header: bronze band, the icon placed like a watermark */
+header.top {
+  position: relative;
+  background: var(--bronze);
+  background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 9px);
+  color: #fff;
+  border-bottom: 3px dashed #efefef;
+  overflow: hidden;
+}
+.top-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.6rem 1.2rem 2.2rem;
+}
+header h1 {
+  font-family: var(--slab);
+  font-weight: 700;
+  font-size: 5.2rem;
+  line-height: 1;
+  margin: 0;
+  letter-spacing: 0.02em;
+  text-shadow: 2px 2px 0 var(--bronze-dark);
+}
+.tagline {
+  font-family: var(--slab);
+  font-size: 1.45rem;
+  margin: 0.4rem 0 1.2rem;
+  color: #f4eedc;
+}
+.port {
+  max-width: 34em;
+  margin: 0;
+  font-size: 0.95rem;
+  color: #ece6d2;
+  padding-left: 0.9rem;
+  border-left: 4px solid var(--azure);
+}
+.port a { color: #fff; border-bottom-color: var(--azure); }
+.port a:hover { color: var(--azure); }
+.mark {
+  position: absolute;
+  right: 1.4rem;
+  bottom: 1.2rem;
+  opacity: 0.85;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.4rem 1rem 1rem;
+}
+
+/* GTK frame: etched line with the label sitting on it */
+fieldset.frame {
+  margin: 1.4rem 0;
+  padding: 0.6rem 1.3rem 1rem;
+  background: var(--paper);
+  border: 1px solid var(--etch);
+  border-radius: 2px;
+  box-shadow: inset 1px 1px 0 #fff, 1px 1px 0 #fff;
+  min-width: 0;
+}
+legend {
+  font-family: var(--slab);
+  font-size: 1.35rem;
+  padding: 0 0.4rem;
+  margin-left: -0.4rem;
+  color: var(--bronze-dark);
+  background: var(--gray);
+  border-radius: 2px;
+}
+.lead { margin-top: 0.4rem; }
+
+/* the manipulation set: the window's big square buttons */
+ul.set {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+ul.set li {
+  width: 7.6rem;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  text-align: center;
+}
+ul.set small {
+  display: block;
+  color: #6a6a6a;
+  font-size: 0.72rem;
+}
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 5.2rem;
+  margin-bottom: 0.35rem;
+  background: linear-gradient(#fdfdfd, #e2e2e0);
+  border: 1px solid #a9a9a6;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 #fff;
+}
+.btn img { width: 32px; height: 32px; image-rendering: auto; }
+ul.set li.any .btn { background: linear-gradient(#fff3ee, var(--lightred)); border-color: #c99c8c; }
+
+.menu {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: var(--azure);
+  padding: 0.05em 0.4em;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* how a batch goes: a list box, one row selected */
+ol.howto {
+  list-style: none;
+  margin: 0.6rem 0 0.4rem;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #9c9c98;
+}
+ol.howto li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: baseline;
+  padding: 0.45rem 0.8rem;
+  border-bottom: 1px solid #ecebe6;
+}
+ol.howto li:last-child { border-bottom: 0; background: var(--select); color: #fff; }
+ol.howto .n {
+  font-family: var(--mono);
+  color: var(--blue);
+  min-width: 1.2em;
+}
+ol.howto li:last-child .n { color: #fff; }
+
+ul.news { padding-left: 1.2rem; }
+ul.news li { margin: 0.55rem 0; }
+ul.news li::marker { color: var(--blue); }
+
+pre {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  background: var(--blue);
+  color: #eef6fc;
+  border: 3px dashed #e6eef4;
+  outline: 3px solid var(--blue);
+  padding: 0.8rem 1rem;
+  margin: 0.8rem 3px;
+  overflow-x: auto;
+}
+pre code { background: none; padding: 0; font-size: 1em; }
+
+.chips { display: inline; }
+.chips span {
+  display: inline-block;
+  font-size: 0.8rem;
+  background: var(--azure);
+  border-radius: 3px;
+  padding: 0 0.5em;
+  margin: 0.15rem 0.1rem;
+}
+
+.get .status {
+  font-family: var(--slab);
+  font-size: 1.15rem;
+  background: #fefbe0;
+  border: 3px solid #ed5912;
+  color: #402d00;
+  padding: 0.6rem 0.9rem;
+}
+.note { font-size: 0.9rem; color: #555; font-style: italic; }
+
+/* the dialog's button bar */
+footer.bar {
+  max-width: 760px;
+  margin: 0 auto 2rem;
+  padding: 0.8rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  border-top: 1px solid #a8a8ad;
+}
+footer.bar .spacer { flex: 1; }
+.gbtn {
+  display: inline-block;
+  font-size: 0.92rem;
+  color: var(--ink);
+  border: 1px solid #8f8f8c;
+  border-radius: 3px;
+  background: linear-gradient(#fdfdfd, #dcdcd9);
+  box-shadow: inset 0 1px 0 #fff;
+  padding: 0.35rem 1.1rem;
+}
+.gbtn:hover { color: var(--ink); background: linear-gradient(#fff, #e9e9e6); }
+.gbtn.apply { font-weight: bold; }
+.gbtn.apply::before { content: "\2713\00a0"; color: #4a9a2a; }
+
+@media (max-width: 600px) {
+  body { font-size: 14.5px; }
+  header h1 { font-size: 3.6rem; }
+  .tagline { font-size: 1.15rem; }
+  .mark { width: 56px; height: 56px; right: 0.8rem; top: 1rem; bottom: auto; }
+  fieldset.frame { padding: 0.5rem 0.8rem 0.9rem; }
+  ul.set li { width: calc(33.33% - 0.4rem); }
+  .btn { height: 4.2rem; }
+  footer.bar .spacer { display: none; }
+  .menu { white-space: normal; }
+  .gbtn { flex: 1 1 auto; text-align: center; }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIMP for GIMP 3: Batch Image Manipulation Plugin</title>
+<meta name="description" content="BIMP, the Batch Image Manipulation Plugin by Alessandro Francesconi, carried on for GIMP 3: apply a set of GIMP manipulations to groups of images, from a window or from scripts.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BIMP for GIMP 3">
+<meta property="og:description" content="Apply a set of GIMP manipulations to groups of images. The GIMP 3 port of Alessandro Francesconi's BIMP.">
+<meta property="og:url" content="https://sandbranch.github.io/gimp-bimp/">
+<meta property="og:image" content="https://sandbranch.github.io/gimp-bimp/img/bimp-icon.png">
+<link rel="icon" href="img/bimp-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="path">&gt; <a href="https://github.com/sandbranch">/sandbranch</a><a href="https://github.com/sandbranch/gimp-bimp">/gimp-bimp</a></div>
+
+<header class="top">
+  <div class="top-inner">
+    <h1>BIMP.</h1>
+    <p class="tagline">Apply GIMP manipulations to groups of images.</p>
+    <p class="port">Now for <strong>GIMP 3</strong>. This is the sandbranch port of
+      <a href="https://github.com/alessandrofrancesconi/gimp-plugin-bimp">BIMP</a>
+      by <a href="http://www.alessandrofrancesconi.it/projects/bimp">Alessandro Francesconi</a>,
+      carried on while the original has no GIMP 3 release.</p>
+  </div>
+  <img class="mark" src="img/bimp-icon.png" width="96" height="96" alt="The BIMP icon: Wilber, GIMP's mascot, holding paint brushes">
+</header>
+
+<main>
+
+<fieldset class="frame">
+  <legend>Manipulation set</legend>
+  <p class="lead"><strong>With BIMP you apply a set of manipulations to a whole group of images.</strong>
+    Pick the steps, add the files, press Apply. These are the steps you can put in a set:</p>
+  <ul class="set">
+    <li><span class="btn"><img src="img/stock-resize.png" width="32" height="32" alt=""></span>Resize</li>
+    <li><span class="btn"><img src="img/stock-crop.png" width="32" height="32" alt=""></span>Crop</li>
+    <li><span class="btn"><img src="img/stock-rotate.png" width="32" height="32" alt=""></span>Flip or Rotate</li>
+    <li><span class="btn"><img src="img/stock-color.png" width="32" height="32" alt=""></span>Color correction</li>
+    <li><span class="btn"><img src="img/stock-sharp.png" width="32" height="32" alt=""></span>Sharp or Blur</li>
+    <li><span class="btn"><img src="img/stock-watermark.png" width="32" height="32" alt=""></span>Add a Watermark <small>text or image</small></li>
+    <li><span class="btn"><img src="img/stock-changeformat.png" width="32" height="32" alt=""></span>Change format and compression</li>
+    <li><span class="btn"><img src="img/stock-rename.png" width="32" height="32" alt=""></span>Rename with a pattern</li>
+    <li class="any"><span class="btn"><img src="img/stock-userdef.png" width="32" height="32" alt=""></span>Other GIMP procedure...</li>
+  </ul>
+  <p>Sets of manipulations can be saved (<code>.bimp</code> files) and loaded again.
+    In GIMP 3 you find it under <span class="menu">File &gt; Batch Image Manipulation...</span></p>
+</fieldset>
+
+<fieldset class="frame">
+  <legend>How a batch goes</legend>
+  <ol class="howto">
+    <li><span class="n">1</span><div><b>Open BIMP</b> from the File menu.</div></li>
+    <li><span class="n">2</span><div><b>Add your images</b>: single images, whole folders (with their subfolders if you like), or all the images open in GIMP.</div></li>
+    <li><span class="n">3</span><div><b>Add manipulations</b> to the set and <b>edit the properties</b> of each step.</div></li>
+    <li><span class="n">4</span><div><b>Choose an output folder</b>; keep the folder hierarchy and the modification dates if you want them.</div></li>
+    <li><span class="n">5</span><div><b>Click for preview</b> to see how the selected image will look after the batch.</div></li>
+    <li><span class="n">6</span><div><b>Apply</b>, and have a happy batch.</div></li>
+  </ol>
+</fieldset>
+
+<fieldset class="frame">
+  <legend>What is new for GIMP 3</legend>
+  <ul class="news">
+    <li><b>Runs in GIMP 3</b> (GTK 3, the GIMP 3 plug-in API).</li>
+    <li><b>Batch without a window.</b> The procedure <code>plug-in-bimp-batch</code> applies a set saved from the BIMP window (<code>.bimp</code>) to a list of files, from scripts or the command line. The output folder is created if needed; it returns the number of files processed and of errors. In Python inside GIMP:
+<pre><code>proc = Gimp.get_pdb().lookup_procedure('plug-in-bimp-batch')
+config = proc.create_config()
+config.set_property('set-file', Gio.File.new_for_path('web.bimp'))
+config.set_property('files', ['/photos/a.jpg', '/photos/b.jpg'])
+config.set_property('output-folder', Gio.File.new_for_path('/photos/web'))
+config.set_property('overwrite', False)
+proc.run(config)</code></pre></li>
+    <li><b>Other GIMP procedure...</b> edits the procedure's settings in GIMP's own dialog for it.</li>
+    <li><b>Formats</b> are written with GIMP 3's exporters:
+      <span class="chips"><span>BMP</span><span>GIF</span><span>ICO</span><span>JPEG</span><span>PNG</span><span>TGA</span><span>TIFF</span><span>HEIF</span><span>WebP</span><span>AVIF</span><span>OpenEXR</span></span></li>
+    <li><b><code>.bimp</code> files from BIMP 2 load</b>, except the settings of "Other GIMP procedure...", which GIMP 3's procedures cannot take (the procedure is kept, with its defaults).</li>
+  </ul>
+</fieldset>
+
+<fieldset class="frame get" id="get">
+  <legend>Get it</legend>
+  <p class="status"><b>Release 3.0.0 is on its way.</b> Until it is published, build BIMP from source as below.</p>
+  <p><b>Needs</b> the native GIMP 3 (BIMP's build asks for GIMP 3.0 or newer), meson, ninja, a C compiler, gettext and the GIMP 3 development files.
+    On Debian and Ubuntu:</p>
+<pre><code>sudo apt install gimp libgimp-3.0-dev meson ninja-build gettext</code></pre>
+  <p>On Fedora the development files are <code>gimp-devel</code>. Then get the source and build:</p>
+<pre><code>git clone https://github.com/sandbranch/gimp-bimp.git
+cd gimp-bimp
+meson setup build -Dplugindir=$HOME/.config/GIMP/3.2/plug-ins
+ninja -C build install</code></pre>
+  <p>This installs <code>bimp/bimp</code> and its translations into your plug-in folder
+    (the example is GIMP 3.2's; use the folder of your GIMP version).
+    Without <code>-Dplugindir</code> it goes into GIMP's system folder, which needs root.
+    Restart GIMP after installing.</p>
+  <p>Or let <a href="https://github.com/sandbranch/gimp-devtools">gimp-devtools</a> find the plug-in folder of the installed GIMP itself:</p>
+<pre><code>gimp-build.sh . meson setup build -Dplugindir=\$GIMP_PLUGINDIR
+gimp-build.sh . ninja -C build install</code></pre>
+  <p class="note">The Windows installer and the macOS build have not been updated for GIMP 3 yet.
+    BIMP for GIMP 2.10 is still available from the
+    <a href="https://github.com/alessandrofrancesconi/gimp-plugin-bimp/releases">original project's releases</a>.</p>
+</fieldset>
+
+<fieldset class="frame">
+  <legend>Tested</legend>
+  <p><code>tests/run.sh</code> runs unit tests of the <code>.bimp</code> format, then a headless GIMP with a profile of its own that applies every test set
+    with <code>plug-in-bimp-batch</code>: each manipulation and format, a chain, BIMP 2 files, and edge cases such as broken sets, odd file names,
+    gray, indexed, 16-bit, float and multi-layer images, metadata, and a locale with a decimal comma. It can also run with AddressSanitizer
+    and UndefinedBehaviorSanitizer. The <a href="https://github.com/sandbranch/gimp-bimp#tests">README</a> has the details.</p>
+</fieldset>
+
+<fieldset class="frame">
+  <legend>Speaks your language</legend>
+  <p>BIMP is translated with gettext into Catalan, Czech, German, Spanish, French, Italian, Japanese, Korean, Dutch, Norwegian,
+    Polish, Portuguese, Russian, Serbian, Turkish, and Chinese (simplified and traditional).
+    The <code>.po</code> files are in <a href="https://github.com/sandbranch/gimp-bimp/tree/gimp3/po"><code>po/</code></a>.</p>
+</fieldset>
+
+<fieldset class="frame">
+  <legend>Credits and license</legend>
+  <p>BIMP was written by <b>Alessandro Francesconi</b>, who started it in 2012:
+    <a href="http://www.alessandrofrancesconi.it/projects/bimp">its home page</a> and the
+    <a href="https://github.com/alessandrofrancesconi/gimp-plugin-bimp">original repository</a> (for GIMP 2.10).
+    Thanks also to everyone who contributed code and translations over the years; their names are in the
+    <a href="https://github.com/sandbranch/gimp-bimp/commits/gimp3">history</a> and the
+    <a href="https://github.com/sandbranch/gimp-bimp/blob/gimp3/CHANGELOG.md">changelog</a>.
+    The GIMP 3 port is maintained by <a href="https://github.com/sandbranch">sandbranch</a>.</p>
+  <p>BIMP is free software under the <a href="https://github.com/sandbranch/gimp-bimp/blob/gimp3/LICENSE">GNU General Public License, version 2 or later</a>.</p>
+  <p>Also worth a look for batch work in GIMP 3: <a href="https://github.com/kamilburda/batcher">Batcher</a> by Kamil Burda,
+    actively maintained, which batch-processes images and layers with a preview.
+    BIMP's strength is its list of ready manipulations and saved sets; use whichever fits.</p>
+</fieldset>
+
+</main>
+
+<footer class="bar">
+  <a class="gbtn" href="https://github.com/sandbranch/gimp-bimp/issues">Report a problem</a>
+  <span class="spacer"></span>
+  <a class="gbtn" href="https://github.com/sandbranch/gimp-bimp">Source code</a>
+  <a class="gbtn apply" href="#get">Get it</a>
+</footer>
+
+</body>
+</html>
