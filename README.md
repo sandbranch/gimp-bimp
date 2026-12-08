@@ -6,6 +6,8 @@ BIMP. Batch Image Manipulation Plugin for GIMP.
 > (branch `gimp3`) while the original project has no GIMP 3 release. The
 > original, for GIMP 2.10, is
 > [alessandrofrancesconi/gimp-plugin-bimp](https://github.com/alessandrofrancesconi/gimp-plugin-bimp).
+> Its releases are named `bimp-gimp3-<version>`, going on from the
+> original's last release, 2.6: the first is bimp-gimp3-2.7.0.
 
 > Also worth a look for batch work in GIMP 3:
 > [Batcher](https://github.com/kamilburda/batcher) by Kamil Burda (BSD-3),
